@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReTrash</title>
+	<link rel="icon" type="image/webp" href="https://i.imgur.com/puBbVkC_d.webp?maxwidth=760&fidelity=grand">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --secondary-dark: #f57c00;
+            --light: #f5fdf6;
+            --dark: #333;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        /* Навигация */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Основной контент */
+        .hero {
+            background: linear-gradient(rgba(46, 125, 50, 0.8), rgba(76, 175, 80, 0.8)), url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h10 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        
+        /* Секции */
+        .section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-light);
+        }
+        
+        /* Карточки */
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .card {
+            flex: 1;
+            min-width: 250px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card p {
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+        
+        /* Статистика */
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #c8e6c9;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Решения */
+        .solutions {
+            background-color: #e8f5e9;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .solution-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .solution-item:hover {
+            transform: translateX(10px);
+        }
+        
+        .solution-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: var(--primary);
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: #c8e6c9;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: #c8e6c9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h10 {
+                font-size: 2rem;
+            }
+            
+            .cards {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+        
+        /* Дополнительные стили */
+        .quote {
+            font-style: italic;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: #e8f5e9;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resource-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .resource-card a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .resource-card a:hover {
+            text-decoration: underline;
+        }
+        
+        .highlight {
+            background-color: #fff9c4;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #ffd54f;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="logo-text">ReTrash</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Главная</a></li>
+                        <li><a href="#problems">Проблемы</a></li>
+                        <li><a href="#solutions">Решения</a></li>
+                        <li><a href="#resources">Ресурсы</a></li>
+                        <li><a href="#action">Призыв к действию</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <!-- Герой-секция -->
+        <section class="hero">
+            <div class="container">
+                <h10>Спасём планету вместе!</h10>
+                <p>Образовательный портал о проблемах экологии, вреде мусора и способах сохранения природы для будущих поколений.</p>
+                <a href="#problems" class="btn">Узнать больше</a>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Секция "О проблеме" -->
+            <section class="section" id="problems">
+                <h2>Почему это важно?</h2>
+                <p>Загрязнение окружающей среды - одна из самых серьезных проблем современности. Каждый год человечество производит более 2 миллиардов тонн мусора. Большая часть этого мусора попадает в океаны, леса и загрязняет нашу планету.</p>
+                
+                <div class="highlight">
+                    <p><strong>Знаете ли вы?</strong><br> Пластик разлагается сотни лет, отравляя почву и воду. Животные принимают пластик за пищу, что приводит к их гибели. Микрочастицы пластика уже обнаружены в питьевой воде, пище и даже организме человека.</p>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number"><div id="counter">0</div>
+<div id="counter"></div>
+<script>
+setInterval(() => {
+    const counter = document.getElementById('counter');
+    counter.textContent = Number(counter.textContent) + 1;
+}, 40);
+</script> </div>
+                        <p>Kилограмм мусора попало в океан, пока ты был на сайте </p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500 лет</div>
+                        <p>Столько разлагается пластиковая бутылка</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1 млн</div>
+                        <p>Морских птиц погибает от пластика ежегодно</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">40%</div>
+                        <p>Пластиковых изделий используются один раз</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция "Как мусор вредит природе" -->
+            <section class="section">
+                <h2>Как мусор вредит природе</h2>
+                <div class="cards">
+                    <div class="card">
+                        <img src="https://media.istockphoto.com/id/1193095410/photo/plastic-ocean-pollution-and-microplastics.jpg?s=612x612&w=0&k=20&c=UxzAAlzE8l5U_0kcRT0nr8GWXfkImrsiRW3nLVKtj9w=" alt="Загрязнение океана">
+                        <h3>Загрязнение океанов</h3>
+                        <p>Пластиковые отходы образуют целые мусорные острова в океане, угрожая морской жизни. Самый известный из них - Большое тихоокеанское мусорное пятно, площадь которого превышает территорию Франции.</p>
+                        <a href="https://ocean.si.edu/planet-ocean/tides-currents/great-pacific-garbage-patch" target="_blank" class="btn" style="margin-top: 10px; padding: 8px 15px;">Узнать больше</a>
+                    </div>
+                    <div class="card">
+                        <img src="https://cdn.shopify.com/s/files/1/0778/2679/files/deforestation_54a5128f-e2c6-46f4-bb4c-7b7dfe6f5c53_grande.jpg?v=1480196246" alt="Загрязнение лесов">
+                        <h3>Уничтожение лесов</h3>
+                        <p>Свалки занимают огромные территории, уничтожая естественные экосистемы. При разложении отходов выделяются токсичные вещества, которые проникают в почву и грунтовые воды, отравляя их на десятилетия.</p>
+                        <a href="https://www.worldwildlife.org/threats/deforestation-and-forest-degradation" target="_blank" class="btn" style="margin-top: 10px; padding: 8px 15px;">Узнать больше</a>
+                    </div>
+                    <div class="card">
+                        <img src="data:image/jpeg;base64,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" alt="Вред животным">
+                        <h3>Вред животным</h3>
+                        <p>Животные запутываются в мусоре или принимают его за пищу, что приводит к гибели. Ежегодно более 100 000 морских млекопитающих погибают из-за пластикового загрязнения.</p>
+                        <a href="https://www.biologicaldiversity.org/campaigns/ocean_plastics/" target="_blank" class="btn" style="margin-top: 10px; padding: 8px 15px;">Узнать больше</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция "Решения" -->
+			<h2>Что мы можем сделать?</h2>
+            <section id="solutions" class="solutions">
+                <div class="solution-item">
+                    <div class="solution-icon"><i class="fas fa-recycle"></i></div>
+                    <div>
+                        <h3>Сортировка отходов</h3>
+                        <p>Разделяйте мусор на категории: пластик, бумага, стекло, металл и органические отходы. Узнайте о пунктах приема вторсырья в вашем городе.</p>
+                    </div>
+                </div>
+                <div class="solution-item">
+                    <div class="solution-icon"><i class="fas fa-shopping-bag"></i></div>
+                    <div>
+                        <h3>Используйте многоразовые вещи</h3>
+                        <p>Замените одноразовые пакеты и посуду на многоразовые альтернативы. Носите с собой экомешочек для покупок и многоразовую бутылку для воды.</p>
+                    </div>
+                </div>
+                <div class="solution-item">
+                    <div class="solution-icon"><i class="fas fa-hands-helping"></i></div>
+                    <div>
+                        <h3>Участвуйте в уборках</h3>
+                        <p>Присоединяйтесь к волонтерским акциям по уборке парков, лесов и берегов водоемов. Организуйте субботники в своем районе.</p>
+                    </div>
+                </div>
+                <div class="solution-item">
+                    <div class="solution-icon"><i class="fas fa-seedling"></i></div>
+                    <div>
+                        <h3>Покупайте осознанно</h3>
+                        <p>Выбирайте продукты с минимальной упаковкой и отдавайте предпочтение экологичным товарам. Поддерживайте местных производителей.</p>
+                    </div>
+                </div>
+                <div class="solution-item">
+                    <div class="solution-icon"><i class="fas fa-bullhorn"></i></div>
+                    <div>
+                        <h3>Распространяйте информацию</h3>
+                        <p>Рассказывайте друзьям и знакомым о проблемах экологии. Образование - ключ к изменению поведения общества.</p>
+                    </div>
+                </div>
+            </section>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экологические игры</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f9f5;
+            color: #2d5a2d;
+            padding: 0px;
+            max-width: 2500px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1e3e1e;
+        }
+
+        .games-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .game {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c8e6c9;
+        }
+
+        .game h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #2e7d32;
+        }
+
+        .game-content {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #388e3c;
+        }
+
+        .certificate {
+            display: none;
+            background-color: white;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .certificate h2 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        .certificate p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .certificate .signature {
+            margin-top: 30px;
+            border-top: 1px solid #4caf50;
+            padding-top: 10px;
+            display: inline-block;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .progress-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .progress-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            border: 2px solid #c8e6c9;
+        }
+
+        .progress-circle.completed {
+            background-color: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+        }
+
+        .quiz-option {
+            background-color: #e8f5e9;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            border: 1px solid #c8e6c9;
+        }
+
+        .quiz-option:hover {
+            background-color: #c8e6c9;
+        }
+
+        .quiz-option.correct {
+            background-color: #a5d6a7;
+            border-color: #4caf50;
+        }
+
+        .quiz-option.incorrect {
+            background-color: #ffcdd2;
+            border-color: #f44336;
+        }
+
+        .sort-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .bin {
+            width: 140px;
+            height: 150px;
+            background-color: #e8f5e9;
+            border: 2px dashed #4caf50;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 10px;
+            margin: 5px;
+        }
+
+        .waste-item {
+            padding: 8px 12px;
+            background-color: #4caf50;
+            color: white;
+            border-radius: 20px;
+            margin: 5px;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin: 15px 0;
+        }
+
+        .memory-card {
+            width: 60px;
+            height: 60px;
+            background-color: #4caf50;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 24px;
+            color: white;
+        }
+
+        .memory-card.flipped {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .game-result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .level-indicator {
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .level-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .level-buttons button {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        .certificate-image {
+            max-width: 100%;
+            border: 1px solid #c8e6c9;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .download-btn {
+            background-color: #2e7d32;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 4000px) {
+            .games-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Пройди экологические игры и получи приз</h1>
+    
+    <div class="progress-container">
+        <div class="progress-item">
+            <div class="progress-circle" id="progress1">1</div>
+            <div>Сортировка</div>
+        </div>
+        <div class="progress-item">
+            <div class="progress-circle" id="progress2">2</div>
+            <div>Викторина</div>
+        </div>
+        <div class="progress-item">
+            <div class="progress-circle" id="progress3">3</div>
+            <div>Память</div>
+        </div>
+    </div>
+
+	<div class="games-container">
+		<div class="game waste-sorting">
+			<h2>♻️ Сортировка отходов</h2>
+			<div class="level-indicator" id="sorting-level">Уровень 1 из 3</div>
+			
+			<div class="game-content" id="sorting-game">
+				<p class="instruction">Перетащите отходы в правильные контейнеры:</p>
+				
+				<div class="sort-container" id="sorting-bins">
+					</div>
+				
+				<div id="waste-items">
+					</div>
+				
+				<button onclick="checkSorting()" class="styled-button check-button">Проверить</button>
+				
+				<div class="level-buttons">
+					<button onclick="previousSortingLevel()" id="prev-sorting" class="styled-button level-nav-button">Предыдущий</button>
+					<button onclick="nextSortingLevel()" id="next-sorting" class="styled-button level-nav-button">Следующий</button>
+				</div>
+				
+				<div class="game-result" id="sorting-result"></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="game eco-quiz">
+		<h2>🌳 Экологическая викторина</h2>
+		<div class="level-indicator" id="quiz-level">Уровень 1 из 3</div>
+		
+		<div class="game-content" id="quiz-game">
+			<p class="instruction quiz-instruction" id="quiz-question">Какой из этих материалов разлагается в природе дольше всего?</p>
+			
+			<div id="quiz-options" class="quiz-options-container">
+				<div class="quiz-option" onclick="handleOptionClick(this)">Бумага</div>
+				<div class="quiz-option" onclick="handleOptionClick(this)">Пластиковая бутылка</div>
+				<div class="quiz-option" onclick="handleOptionClick(this)">Яблочный огрызок</div>
+				<div class="quiz-option" onclick="handleOptionClick(this)">Стекло</div>
+			</div>
+			
+			<button onclick="checkQuiz()" id="quiz-button" class="styled-button check-button">Проверить ответ</button>
+			
+			<div class="level-buttons">
+				<button onclick="previousQuizLevel()" id="prev-quiz" class="styled-button level-nav-button">Предыдущий</button>
+				<button onclick="nextQuizLevel()" id="next-quiz" class="styled-button level-nav-button">Следующий</button>
+			</div>
+			
+			<div class="game-result" id="quiz-result"></div>
+		</div>
+	</div>
+
+	<script>
+		/**
+		 * Функция, которая управляет выделением (классом .selected) варианта ответа.
+		 * @param {HTMLElement} clickedOption - Элемент DIV, по которому кликнули.
+		 */
+		function handleOptionClick(clickedOption) {
+			const optionsContainer = document.getElementById('quiz-options');
+			
+			// 1. Сначала снимаем класс 'selected' со ВСЕХ вариантов, чтобы снять предыдущее выделение
+			optionsContainer.querySelectorAll('.quiz-option').forEach(option => {
+				option.classList.remove('selected');
+			});
+			
+			// 2. Добавляем класс 'selected' только к текущему (нажатому) элементу
+			clickedOption.classList.add('selected');
+			
+			// В реальной игре здесь должна быть логика сохранения выбранного ответа:
+			// Например: window.selectedQuizAnswer = clickedOption.textContent;
+		}
+
+		// *** ЗАГЛУШКИ ДЛЯ КНОПОК ***
+		function checkQuiz() {
+			alert("Проверка ответа еще не реализована!");
+		}
+		function previousQuizLevel() {
+			alert("Переход на предыдущий уровень еще не реализован!");
+		}
+		function nextQuizLevel() {
+			alert("Переход на следующий уровень еще не реализован!");
+		}
+	</script>
+        <!-- Игра 3: Игра на память -->
+        <div class="game">
+            <h2>🧠 Экологическая память</h2>
+            <div class="level-indicator" id="memory-level">Уровень 1 из 3</div>
+            <div class="game-content" id="memory-game">
+                <p>Найдите пары экологических символов:</p>
+                <div class="memory-grid" id="memory-grid">
+                    <!-- Карточки будут сгенерированы через JavaScript -->
+                </div>
+                <button onclick="resetMemoryGame()">Начать заново</button>
+                <div class="level-buttons">
+                    <button onclick="previousMemoryLevel()" id="prev-memory">Предыдущий</button>
+                    <button onclick="nextMemoryLevel()" id="next-memory">Следующий</button>
+                </div>
+                <div class="game-result" id="memory-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сертификат -->
+    <div class="certificate" id="certificate">
+        
+        <!-- Изображение сертификата для скачивания -->
+        <canvas id="certificate-canvas" style="display: none;"></canvas>
+        <img id="certificate-image" class="certificate-image" alt="Сертификат">
+        <a id="download-link" download="eco_certificate.png">
+            <button class="download-btn">Скачать сертификат</button>
+        </a>
+        
+        <button onclick="hideCertificate()">Закрыть</button>
+    </div>
+
+    <script>
+        // Переменные для отслеживания прогресса
+        let gamesCompleted = {
+            sorting: false,
+            quiz: false,
+            memory: false
+        };
+
+        // Уровни для каждой игры
+        let currentLevels = {
+            sorting: 1,
+            quiz: 1,
+            memory: 1
+        };
+
+        // Максимальное количество уровней для каждой игры
+        const maxLevels = {
+            sorting: 3,
+            quiz: 3,
+            memory: 3
+        };
+
+        // Конфигурация уровней для сортировки
+        const sortingLevels = [
+            {
+                bins: [
+                    { id: 'paper-bin', name: 'Бумага' },
+                    { id: 'plastic-bin', name: 'Пластик' },
+                    { id: 'organic-bin', name: 'Органика' }
+                ],
+                wastes: [
+                    { id: 'newspaper', name: 'Газета', correctBin: 'paper-bin' },
+                    { id: 'bottle', name: 'Бутылка', correctBin: 'plastic-bin' },
+                    { id: 'apple', name: 'Яблоко', correctBin: 'organic-bin' }
+                ]
+            },
+            {
+                bins: [
+                    { id: 'paper-bin', name: 'Бумага' },
+                    { id: 'plastic-bin', name: 'Пластик' },
+                    { id: 'organic-bin', name: 'Органика' },
+                    { id: 'glass-bin', name: 'Стекло' }
+                ],
+                wastes: [
+                    { id: 'newspaper', name: 'Газета', correctBin: 'paper-bin' },
+                    { id: 'bottle', name: 'Бутылка', correctBin: 'plastic-bin' },
+                    { id: 'apple', name: 'Яблоко', correctBin: 'organic-bin' },
+                    { id: 'jar', name: 'Стеклянная банка', correctBin: 'glass-bin' },
+                    { id: 'cardboard', name: 'Картон', correctBin: 'paper-bin' }
+                ]
+            },
+            {
+                bins: [
+                    { id: 'paper-bin', name: 'Бумага' },
+                    { id: 'plastic-bin', name: 'Пластик' },
+                    { id: 'organic-bin', name: 'Органика' },
+                    { id: 'glass-bin', name: 'Стекло' },
+                    { id: 'metal-bin', name: 'Металл' }
+                ],
+                wastes: [
+                    { id: 'newspaper', name: 'Газета', correctBin: 'paper-bin' },
+                    { id: 'bottle', name: 'Бутылка', correctBin: 'plastic-bin' },
+                    { id: 'apple', name: 'Яблоко', correctBin: 'organic-bin' },
+                    { id: 'jar', name: 'Стеклянная банка', correctBin: 'glass-bin' },
+                    { id: 'cardboard', name: 'Картон', correctBin: 'paper-bin' },
+                    { id: 'can', name: 'Алюминиевая банка', correctBin: 'metal-bin' },
+                    { id: 'banana', name: 'Банановая кожура', correctBin: 'organic-bin' }
+                ]
+            }
+        ];
+
+        // Конфигурация уровней для викторины
+        const quizLevels = [
+            {
+                question: "Какой из этих материалов разлагается дольше всего?",
+                options: ["Бумага", "Пластик", "Пищевые отходы", "Текстиль"],
+                correctAnswer: 1
+            },
+            {
+                question: "Какой источник энергии является возобновляемым?",
+                options: ["Уголь", "Природный газ", "Солнечная энергия", "Нефть"],
+                correctAnswer: 2
+            },
+            {
+                question: "Что из перечисленного помогает сократить углеродный след?",
+                options: ["Использование общественного транспорта", "Покупка бутилированной воды", "Оставление техники в режиме ожидания", "Использование пластиковых пакетов"],
+                correctAnswer: 0
+            }
+        ];
+
+        // Конфигурация уровней для игры на память
+        const memoryLevels = [
+            {
+                pairs: 4,
+                symbols: ['🌍', '🌱', '♻️', '💧']
+            },
+            {
+                pairs: 6,
+                symbols: ['🌍', '🌱', '♻️', '💧', '🌳', '☀️']
+            },
+            {
+                pairs: 8,
+                symbols: ['🌍', '🌱', '♻️', '💧', '🌳', '☀️', '🍃', '🔄']
+            }
+        ];
+
+        // Инициализация игр при загрузке страницы
+        window.onload = function() {
+            initializeSortingGame();
+            initializeQuizGame();
+            initializeMemoryGame();
+        };
+
+        // Игра 1: Сортировка отходов
+        function initializeSortingGame() {
+            const level = currentLevels.sorting - 1;
+            const levelConfig = sortingLevels[level];
+            
+            // Очищаем контейнеры
+            document.getElementById('sorting-bins').innerHTML = '';
+            document.getElementById('waste-items').innerHTML = '';
+            
+            // Создаем контейнеры
+            levelConfig.bins.forEach(bin => {
+                const binElement = document.createElement('div');
+                binElement.className = 'bin';
+                binElement.id = bin.id;
+                binElement.innerHTML = `<div>${bin.name}</div>`;
+                binElement.setAttribute('ondrop', 'drop(event)');
+                binElement.setAttribute('ondragover', 'allowDrop(event)');
+                document.getElementById('sorting-bins').appendChild(binElement);
+            });
+            
+            // Создаем отходы
+            levelConfig.wastes.forEach(waste => {
+                const wasteElement = document.createElement('div');
+                wasteElement.className = 'waste-item';
+                wasteElement.id = waste.id;
+                wasteElement.textContent = waste.name;
+                wasteElement.setAttribute('draggable', 'true');
+                wasteElement.setAttribute('ondragstart', 'drag(event)');
+                document.getElementById('waste-items').appendChild(wasteElement);
+            });
+            
+            // Обновляем индикатор уровня
+            document.getElementById('sorting-level').textContent = `Уровень ${currentLevels.sorting} из ${maxLevels.sorting}`;
+            
+            // Обновляем состояние кнопок
+            document.getElementById('prev-sorting').disabled = currentLevels.sorting === 1;
+            document.getElementById('next-sorting').disabled = currentLevels.sorting === maxLevels.sorting;
+            
+            // Очищаем результат
+            document.getElementById('sorting-result').textContent = '';
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            
+            // Проверяем, что перетаскиваемый элемент - это отход
+            if (draggedElement.classList.contains('waste-item')) {
+                ev.target.appendChild(draggedElement);
+            }
+        }
+
+        function checkSorting() {
+            const level = currentLevels.sorting - 1;
+            const levelConfig = sortingLevels[level];
+            
+            let correct = true;
+            let message = "";
+            
+            // Проверяем каждый отход
+            levelConfig.wastes.forEach(waste => {
+                const bin = document.getElementById(waste.correctBin);
+                if (!bin.querySelector(`#${waste.id}`)) {
+                    correct = false;
+                    message = `Не все отходы отсортированы правильно. Попробуйте еще раз.`;
+                }
+            });
+            
+            const resultElement = document.getElementById('sorting-result');
+            if (correct) {
+                message = `Правильно! Все отходы отсортированы верно.`;
+                resultElement.style.color = "#2e7d32";
+                
+                // Если это последний уровень, отмечаем игру как завершенную
+                if (currentLevels.sorting === maxLevels.sorting) {
+                    gamesCompleted.sorting = true;
+                    updateProgress();
+                    checkAllGamesCompleted();
+                }
+            } else {
+                resultElement.style.color = "#d32f2f";
+            }
+            
+            resultElement.textContent = message;
+        }
+
+        function nextSortingLevel() {
+            if (currentLevels.sorting < maxLevels.sorting) {
+                currentLevels.sorting++;
+                initializeSortingGame();
+            }
+        }
+
+        function previousSortingLevel() {
+            if (currentLevels.sorting > 1) {
+                currentLevels.sorting--;
+                initializeSortingGame();
+            }
+        }
+
+        // Игра 2: Экологическая викторина
+        let selectedAnswer = null;
+
+        function initializeQuizGame() {
+            const level = currentLevels.quiz - 1;
+            const levelConfig = quizLevels[level];
+            
+            // Устанавливаем вопрос
+            document.getElementById('quiz-question').textContent = levelConfig.question;
+            
+            // Очищаем варианты ответов
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            // Создаем варианты ответов
+            levelConfig.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'quiz-option';
+                optionElement.textContent = option;
+                optionElement.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Обновляем индикатор уровня
+            document.getElementById('quiz-level').textContent = `Уровень ${currentLevels.quiz} из ${maxLevels.quiz}`;
+            
+            // Обновляем состояние кнопок
+            document.getElementById('prev-quiz').disabled = currentLevels.quiz === 1;
+            document.getElementById('next-quiz').disabled = currentLevels.quiz === maxLevels.quiz;
+            
+            // Очищаем результат и сбрасываем выбор
+            document.getElementById('quiz-result').textContent = '';
+            selectedAnswer = null;
+            
+            // Сбрасываем выделение вариантов
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+        }
+
+        function selectAnswer(index) {
+            // Сбрасываем предыдущий выбор
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Выделяем выбранный ответ
+            options[index].classList.add('selected');
+            selectedAnswer = index;
+        }
+
+        function checkQuiz() {
+            const level = currentLevels.quiz - 1;
+            const levelConfig = quizLevels[level];
+            const resultElement = document.getElementById('quiz-result');
+            
+            if (selectedAnswer === null) {
+                resultElement.textContent = "Пожалуйста, выберите ответ.";
+                resultElement.style.color = "#d32f2f";
+                return;
+            }
+            
+            const options = document.querySelectorAll('.quiz-option');
+            
+            if (selectedAnswer === levelConfig.correctAnswer) {
+                resultElement.textContent = "Правильно!";
+                resultElement.style.color = "#2e7d32";
+                options[levelConfig.correctAnswer].classList.add('correct');
+                
+                // Если это последний уровень, отмечаем игру как завершенную
+                if (currentLevels.quiz === maxLevels.quiz) {
+                    gamesCompleted.quiz = true;
+                    updateProgress();
+                    checkAllGamesCompleted();
+                }
+            } else {
+                resultElement.textContent = "Неправильно. Попробуйте еще раз.";
+                resultElement.style.color = "#d32f2f";
+                options[selectedAnswer].classList.add('incorrect');
+                options[levelConfig.correctAnswer].classList.add('correct');
+            }
+        }
+
+        function nextQuizLevel() {
+            if (currentLevels.quiz < maxLevels.quiz) {
+                currentLevels.quiz++;
+                initializeQuizGame();
+            }
+        }
+
+        function previousQuizLevel() {
+            if (currentLevels.quiz > 1) {
+                currentLevels.quiz--;
+                initializeQuizGame();
+            }
+        }
+
+        // Игра 3: Игра на память
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        function initializeMemoryGame() {
+            const level = currentLevels.memory - 1;
+            const levelConfig = memoryLevels[level];
+            
+            // Создаем карточки
+            memoryCards = [];
+            for (let i = 0; i < levelConfig.pairs; i++) {
+                memoryCards.push(levelConfig.symbols[i]);
+                memoryCards.push(levelConfig.symbols[i]);
+            }
+            
+            // Сбрасываем состояние игры
+            flippedCards = [];
+            matchedPairs = 0;
+            
+            // Очищаем сетку
+            const memoryGrid = document.getElementById('memory-grid');
+            memoryGrid.innerHTML = '';
+            
+            // Настраиваем сетку в зависимости от уровня
+            if (currentLevels.memory === 1) {
+                memoryGrid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+            } else if (currentLevels.memory === 2) {
+                memoryGrid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+            } else {
+                memoryGrid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+            }
+            
+            // Перемешиваем карточки
+            memoryCards.sort(() => Math.random() - 0.5);
+            
+            // Создаем карточки
+            memoryCards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.symbol = symbol;
+                card.dataset.index = index;
+                card.textContent = '🍀';
+                card.addEventListener('click', flipCard);
+                memoryGrid.appendChild(card);
+            });
+            
+            // Обновляем индикатор уровня
+            document.getElementById('memory-level').textContent = `Уровень ${currentLevels.memory} из ${maxLevels.memory}`;
+            
+            // Обновляем состояние кнопок
+            document.getElementById('prev-memory').disabled = currentLevels.memory === 1;
+            document.getElementById('next-memory').disabled = currentLevels.memory === maxLevels.memory;
+            
+            // Очищаем результат
+            document.getElementById('memory-result').textContent = '';
+        }
+
+        function flipCard() {
+            // Если уже перевернуто 2 карты или эта карта уже перевернута, ничего не делаем
+            if (flippedCards.length === 2 || this.classList.contains('flipped')) {
+                return;
+            }
+            
+            // Переворачиваем карту
+            this.textContent = this.dataset.symbol;
+            this.classList.add('flipped');
+            flippedCards.push(this);
+            
+            // Если перевернуто 2 карты, проверяем на совпадение
+            if (flippedCards.length === 2) {
+                setTimeout(checkMatch, 500);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.dataset.symbol === card2.dataset.symbol) {
+                // Совпадение найдено
+                matchedPairs++;
+                
+                // Проверяем, все ли пары найдены
+                if (matchedPairs === memoryCards.length / 2) {
+                    document.getElementById('memory-result').textContent = "Поздравляем! Вы нашли все пары.";
+                    document.getElementById('memory-result').style.color = "#2e7d32";
+                    
+                    // Если это последний уровень, отмечаем игру как завершенную
+                    if (currentLevels.memory === maxLevels.memory) {
+                        gamesCompleted.memory = true;
+                        updateProgress();
+                        checkAllGamesCompleted();
+                    }
+                }
+            } else {
+                // Не совпало - переворачиваем обратно
+                card1.textContent = '🍀';
+                card2.textContent = '🍀';
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+            }
+            
+            flippedCards = [];
+        }
+
+        function resetMemoryGame() {
+            flippedCards = [];
+            matchedPairs = 0;
+            document.getElementById('memory-result').textContent = '';
+            initializeMemoryGame();
+        }
+
+        function nextMemoryLevel() {
+            if (currentLevels.memory < maxLevels.memory) {
+                currentLevels.memory++;
+                initializeMemoryGame();
+            }
+        }
+
+        function previousMemoryLevel() {
+            if (currentLevels.memory > 1) {
+                currentLevels.memory--;
+                initializeMemoryGame();
+            }
+        }
+
+        // Обновление прогресса
+        function updateProgress() {
+            if (gamesCompleted.sorting) {
+                document.getElementById('progress1').classList.add('completed');
+            }
+            if (gamesCompleted.quiz) {
+                document.getElementById('progress2').classList.add('completed');
+            }
+            if (gamesCompleted.memory) {
+                document.getElementById('progress3').classList.add('completed');
+            }
+        }
+
+        // Проверка завершения всех игр
+        function checkAllGamesCompleted() {
+            if (gamesCompleted.sorting && gamesCompleted.quiz && gamesCompleted.memory) {
+                setTimeout(showCertificate, 1000);
+            }
+        }
+
+        // Сертификат
+        function showCertificate() {
+            document.getElementById('certificate').style.display = 'block';
+            generateCertificateImage();
+        }
+
+        function hideCertificate() {
+            document.getElementById('certificate').style.display = 'none';
+        }
+
+        // Генерация изображения сертификата
+        function generateCertificateImage() {
+            const canvas = document.getElementById('certificate-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Устанавливаем размеры canvas
+            canvas.width = 800;
+            canvas.height = 600;
+            
+            // Заливаем фон
+            ctx.fillStyle = '#f5f9f5';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Рисуем рамку
+            ctx.strokeStyle = '#4caf50';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+            
+            // Заголовок
+            ctx.fillStyle = '#2e7d32';
+            ctx.font = 'bold 40px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('СЕРТИФИКАТ', canvas.width / 2, 100);
+            
+            // Текст сертификата
+            ctx.fillStyle = '#2d5a2d';
+            ctx.font = '20px Arial';
+            ctx.fillText('Настоящим удостоверяется, что', canvas.width / 2, 160);
+            ctx.font = 'bold 24px Arial';
+            ctx.fillText('Пользователь', canvas.width / 2, 200);
+            ctx.font = '20px Arial';
+            ctx.fillText('успешно прошел все экологические игры и', canvas.width / 2, 240);
+            ctx.fillText('продемонстрировал понимание важности', canvas.width / 2, 270);
+            ctx.fillText('экологически ответственного поведения.', canvas.width / 2, 300);
+            
+            ctx.fillText('Сертификат подтверждает, что владелец', canvas.width / 2, 350);
+            ctx.fillText('обладает знаниями в области:', canvas.width / 2, 380);
+            
+            ctx.fillText('- Сортировки отходов', canvas.width / 2, 420);
+            ctx.fillText('- Экологической грамотности', canvas.width / 2, 450);
+            ctx.fillText('- Осознанного потребления', canvas.width / 2, 480);
+            
+            // Подпись
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2 - 100, 530);
+            ctx.lineTo(canvas.width / 2 + 100, 530);
+            ctx.strokeStyle = '#4caf50';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            ctx.fillStyle = '#2e7d32';
+            ctx.font = '18px Arial';
+            ctx.fillText('Экологический комитет', canvas.width / 2, 560);
+            
+            // Преобразуем canvas в изображение
+            const dataURL = canvas.toDataURL('image/png');
+            document.getElementById('certificate-image').src = dataURL;
+            document.getElementById('download-link').href = dataURL;
+        }
+    </script>
+</body>
+	<section class="section resources-section" id="resources">
+		<style>
+			/* --- Общие стили для секции --- */
+			.resources-section {
+				padding: 50px 20px;
+				text-align: center;
+				background-color: #f7f9f9; /* Светлый фон */
+				border-radius: 15px;
+				margin-top: 40px;
+			}
+
+			.resources-section h2 {
+				font-size: 2.5em;
+				color: #2c3e50;
+				margin-bottom: 10px;
+			}
+
+			.resources-section p:first-of-type { /* Стиль для вводного параграфа */
+				font-size: 1.1em;
+				color: #7f8c8d;
+				max-width: 800px;
+				margin: 0 auto 40px auto;
+			}
+
+			/* --- Стили для Сетки (Grid) --- */
+			.resources {
+				display: grid;
+				/* Сохраняем логику Grid для адаптивности */
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 30px;
+				max-width: 1200px;
+				margin: 0 auto;
+			}
+
+			/* --- Стили для Карточки Ресурса --- */
+			.resource-card {
+				background: #ffffff;
+				padding: 25px;
+				border-radius: 15px;
+				text-align: left;
+				/* Мягкая, современная тень */
+				box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); 
+				transition: transform 0.2s, box-shadow 0.2s;
+				height: 100%; /* Обеспечивает одинаковую высоту */
+				display: flex;
+				flex-direction: column; /* Для выталкивания ссылки вниз */
+			}
+
+			.resource-card:hover {
+				transform: translateY(-5px); /* Эффект "подъема" при наведении */
+				box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+			}
+
+			.resource-card h4 {
+				color: #3498db; /* Акцентный цвет заголовка */
+				font-size: 1.4em;
+				margin-top: 0;
+				margin-bottom: 10px;
+			}
+
+			.resource-card p {
+				font-size: 0.95em;
+				color: #555;
+				flex-grow: 1; /* Позволяет параграфу заполнить доступное место */
+				margin-bottom: 15px;
+			}
+
+			.resource-card a {
+				display: inline-block;
+				color: #1abc9c; /* Экологичный акцентный цвет */
+				text-decoration: none;
+				font-weight: bold;
+				border-bottom: 2px solid transparent;
+				transition: border-bottom-color 0.2s, color 0.2s;
+				margin-top: auto; /* Прикрепляет ссылку к низу карточки */
+			}
+
+			.resource-card a:hover {
+				color: #16a085;
+				border-bottom-color: #16a085;
+			}
+
+			/* Адаптивность для мобильных устройств */
+			@media (max-width: 600px) {
+				.resources {
+					grid-template-columns: 1fr; /* Одна колонка на узких экранах */
+				}
+			}
+		</style>
+		
+		<section class="section resources-section" id="resources">
+			<h2>Полезные ресурсы</h2>
+			<p>Для более глубокого изучения проблемы и поиска практических решений, ознакомьтесь с этими авторитетными источниками:</p>
+			
+			<div class="resources">
+				<div class="resource-card">
+					<h4>Greenpeace</h4>
+					<p>Международная экологическая организация, занимающаяся решением глобальных экологических проблем.</p>
+					<a href="https://greenpeace.org/" target="_blank">Посетить сайт →</a>
+				</div>
+				<div class="resource-card">
+					<h4>Всемирный фонд дикой природы (WWF)</h4>
+					<p>Крупнейшая международная природоохранная организация, работающая в более чем 100 странах.</p>
+					<a href="https://www.worldwildlife.org/" target="_blank">Посетить сайт →</a>
+				</div>
+				<div class="resource-card">
+					<h4>Раздельный сбор</h4>
+					<p>Движение, популяризирующее раздельный сбор отходов и экологичный образ жизни в России.</p>
+					<a href="https://rsbor-msk.ru/" target="_blank">Посетить сайт →</a>
+				</div>
+				<div class="resource-card">
+					<h4>ЭКА</h4>
+					<p>Межрегиональная экологическая общественная организация, реализующая масштабные проекты по экопросвещению.</p>
+					<a href="https://ecamir.ru/" target="_blank">Посетить сайт →</a>
+				</div>
+				<div class="resource-card">
+					<h4>UN Environment Programme</h4>
+					<p>Программа ООН по окружающей среде, ведущая глобальную экологическую повестку.</p>
+					<a href="https://www.unep.org/" target="_blank">Посетить сайт →</a>
+				</div>
+				<div class="resource-card">
+					<h4>National Geographic: Планета или пластик?</h4>
+					<p>Многолетняя инициатива по сокращению загрязнения пластиком мирового океана.</p>
+					<a href="https://www.nationalgeographic.com/environment/planetorplastic/" target="_blank">Посетить сайт →</a>
+				</div>
+			</div>
+		</section>
+
+            <!-- Цитата -->
+            <div class="quote">
+                <p>"Мы не наследуем Землю у наших предков, мы берем ее в долг у наших детей."</p>
+                <p style="margin-top: 10px;">— Индейская пословица</p>
+            </div>
+
+            <!-- Секция "Призыв к действию" -->
+            <section class="section" id="action">
+                <h2>Присоединяйтесь к экодвижению!</h2>
+            
+			<section class="section volunteer-section" style="text-align: center; margin-top: 40px; padding: 20px;">
+				<div class="volunteer-call">
+					
+					<img 
+						src="https://storage2.me-qr.com/qr/282239270.png?v=1764411146" 
+						width="160" 
+						alt="QR-код для регистрации волонтером"
+						class="qr-code-img"
+					>
+					
+					<h3 class="volunteer-text">
+						Просканируй QR-код и стань волонтёром уже сейчас
+					</h3>
+				</div>
+			</section>
+
+			<style>
+				/* Стили для Flexbox контейнера */
+				.volunteer-call {
+					display: flex;
+					align-items: center; /* Выравнивает элементы (QR и текст) по центру вертикали */
+					justify-content: center; /* Центрирует всю группу (QR и текст) по горизонтали */
+					gap: 30px; /* Расстояние между QR и текстом */
+					max-width: 700px; /* Ограничиваем ширину контейнера для аккуратного вида */
+					margin: 0 auto; /* Центрируем сам контейнер на странице */
+					padding: 20px;
+					border: 1px solid #e0e0e0;
+					border-radius: 10px;
+					background-color: #ffffff;
+				}
+				
+				.volunteer-text {
+					/* Убираем ненужные переносы строк и настраиваем шрифт */
+					margin: 0;
+					font-size: 1.5em;
+					color: #2ecc71; /* Акцентный зеленый цвет */
+					font-weight: 600;
+					line-height: 1.3;
+					text-align: left; /* Текст внутри блока может быть слева, но сам блок центрирован Flexbox */
+				}
+				
+				/* Стили для мобильных устройств: QR-код сверху, текст снизу */
+				@media (max-width: 600px) {
+					.volunteer-call {
+						flex-direction: column; /* Изменяем направление на столбец */
+						gap: 15px;
+						text-align: center;
+					}
+					.volunteer-text {
+						 text-align: center;
+					}
+				}
+			</style>
+                <div class="highlight">
+                    <p><strong>Начните с малого:</strong><br> откажитесь от пластиковых пакетов, сортируйте отходы, экономьте воду и электроэнергию. Эти простые шаги уже сделают вас частью решения экологических проблем.</p>
+                </div>
+                
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ReTrash</h3>
+                    <p>Образовательный портал о проблемах экологии и способах их решения. Наша миссия - распространять знания и вдохновлять на действия по сохранению природы.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Страницы</h3>
+                    <ul>
+                        <li><a href="#">Главная</a></li>
+                        <li><a href="#problems">Проблемы</a></li>
+                        <li><a href="#solutions">Решения</a></li>
+                        <li><a href="#resources">Ресурсы</a></li>
+                        <li><a href="#action">Призыв к действию</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Полезные ресурсы</h3>
+                    <ul>
+                        <li><a href="https://ecamir.ru/" target="_blank">ЭКА</a></li>
+                        <li><a href="https://rsbor-msk.ru/" target="_blank">Раздельный сбор</a></li>
+                        <li><a href="https://www.unep.org/" target="_blank">UN Environment Programme</a></li>
+                    </ul>
+                </div>
+            </div>
+    </footer>
+</body>
+</html>
